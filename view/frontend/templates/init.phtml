@@ -1,0 +1,14 @@
+<?php
+/**
+ * Magemagic_QuickView
+ *
+ * @var \Magemagic\QuickView\Block\Init $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+declare(strict_types=1);
+
+if (!$block->isEnabled()) {
+    return;
+}
+?>
+<div class="magemagic-qv-init" data-mage-init='<?= $escaper->escapeHtmlAttr($block->getJsonInit()) ?>'></div>

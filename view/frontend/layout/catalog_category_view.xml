@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <head>
+        <css src="Magemagic_QuickView::css/quickview.css"/>
+    </head>
+    <body>
+        <referenceContainer name="before.body.end">
+            <block class="Magemagic\QuickView\Block\Init"
+                   name="magemagic.quickview.category"
+                   template="Magemagic_QuickView::init.phtml">
+                <arguments>
+                    <argument name="context_flag" xsi:type="string">show_on_category</argument>
+                </arguments>
+            </block>
+        </referenceContainer>
+    </body>
+</page>

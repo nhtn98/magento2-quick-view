@@ -1,0 +1,100 @@
+<?php
+/**
+ * Magemagic_QuickView
+ *
+ * @var \Magemagic\QuickView\Block\Product\View $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+declare(strict_types=1);
+
+$product = $block->getProduct();
+if (!$product) {
+    echo '<div class="magemagic-qv-empty">' . $escaper->escapeHtml(__('Product not available.')) . '</div>';
+    return;
+}
+$image = $block->getImageUrl();
+$ratingPercent = $block->isShowRating() ? $block->getRatingSummary() : null;
+$shortDescription = $block->getShortDescription();
+$description = $block->getDescription();
+$ajaxCart = $block->isAjaxAddToCart();
+?>
+<div class="magemagic-qv-product">
+    <div class="magemagic-qv-media">
+        <?php if ($image !== ''): ?>
+            <img class="magemagic-qv-image"
+                 src="<?= $escaper->escapeUrl($image) ?>"
+                 alt="<?= $escaper->escapeHtmlAttr($block->getProductName()) ?>"/>
+        <?php endif; ?>
+    </div>
+    <div class="magemagic-qv-info">
+        <h2 class="magemagic-qv-name"><?= $escaper->escapeHtml($block->getProductName()) ?></h2>
+
+        <?php if ($ratingPercent !== null): ?>
+            <div class="magemagic-qv-rating">
+                <div class="rating-summary">
+                    <div class="rating-result" title="<?= (int)$ratingPercent ?>%">
+                        <span style="width:<?= (int)$ratingPercent ?>%"></span>
+                    </div>
+                </div>
+                <span class="magemagic-qv-reviews">
+                    <?= $escaper->escapeHtml(__('%1 Review(s)', $block->getReviewsCount())) ?>
+                </span>
+            </div>
+        <?php endif; ?>
+
+        <div class="magemagic-qv-price">
+            <?php if ($block->hasDiscount()): ?>
+                <span class="magemagic-qv-old"><?= /* @noEscape */ $block->getRegularPriceHtml() ?></span>
+            <?php endif; ?>
+            <span class="magemagic-qv-final"><?= /* @noEscape */ $block->getFinalPriceHtml() ?></span>
+        </div>
+
+        <?php if ($block->isShowStock()): ?>
+            <?php $inStock = $block->isInStock(); ?>
+            <div class="magemagic-qv-stock <?= $inStock ? 'is-in-stock' : 'is-out-of-stock' ?>">
+                <?= $escaper->escapeHtml($inStock ? __('In Stock') : __('Out of Stock')) ?>
+            </div>
+        <?php endif; ?>
+
+        <?php if ($block->isShowSku()): ?>
+            <div class="magemagic-qv-sku">
+                <span class="label"><?= $escaper->escapeHtml(__('SKU')) ?>:</span>
+                <span class="value"><?= $escaper->escapeHtml($block->getSku()) ?></span>
+            </div>
+        <?php endif; ?>
+
+        <?php if ($shortDescription !== ''): ?>
+            <div class="magemagic-qv-desc magemagic-qv-desc--short"><?= /* @noEscape */ $shortDescription ?></div>
+        <?php endif; ?>
+
+        <?php if ($description !== ''): ?>
+            <div class="magemagic-qv-desc magemagic-qv-desc--full"><?= /* @noEscape */ $description ?></div>
+        <?php endif; ?>
+
+        <?php if ($block->canAddToCart()): ?>
+            <form class="magemagic-qv-cart"
+                  action="<?= $escaper->escapeUrl($block->getAddToCartUrl()) ?>"
+                  method="post"
+                <?php if ($ajaxCart): ?>data-magemagic-qv-ajax="1"<?php endif; ?>>
+                <input type="hidden" name="product" value="<?= (int)$product->getId() ?>"/>
+                <input type="hidden" name="form_key" value="<?= $escaper->escapeHtmlAttr($block->getFormKey()) ?>"/>
+                <label class="magemagic-qv-qty">
+                    <span><?= $escaper->escapeHtml(__('Qty')) ?></span>
+                    <input type="number" name="qty" value="1" min="1" title="<?= $escaper->escapeHtmlAttr(__('Qty')) ?>"/>
+                </label>
+                <button type="submit" class="action primary tocart magemagic-qv-add">
+                    <span><?= $escaper->escapeHtml(__('Add to Cart')) ?></span>
+                </button>
+            </form>
+            <div class="magemagic-qv-message" role="status" aria-live="polite"></div>
+        <?php else: ?>
+            <a class="action primary magemagic-qv-details" href="<?= $escaper->escapeUrl($block->getProductUrl()) ?>">
+                <span><?= $escaper->escapeHtml(__('View Full Details')) ?></span>
+            </a>
+        <?php endif; ?>
+
+        <a class="magemagic-qv-fulllink" href="<?= $escaper->escapeUrl($block->getProductUrl()) ?>">
+            <?= $escaper->escapeHtml(__('See full product page')) ?>
+        </a>
+    </div>
+</div>

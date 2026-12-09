@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
+    <default>
+        <magemagic_quickview>
+            <general>
+                <enabled>1</enabled>
+                <button_display>icon</button_display>
+                <button_text>Quick View</button_text>
+                <show_on_category>1</show_on_category>
+                <show_on_search>1</show_on_search>
+            </general>
+            <modal>
+                <show_sku>0</show_sku>
+                <show_stock>1</show_stock>
+                <show_rating>1</show_rating>
+                <show_short_description>1</show_short_description>
+                <show_description>0</show_description>
+                <ajax_add_to_cart>1</ajax_add_to_cart>
+            </modal>
+        </magemagic_quickview>
+    </default>
+</config>

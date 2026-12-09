@@ -1,0 +1,28 @@
+{
+    "name": "magemagic/module-quick-view",
+    "description": "Quick View for Magento 2: preview a product (image, price, short description, add to cart) in a modal from category and search pages, without leaving the listing.",
+    "type": "magento2-module",
+    "license": "MIT",
+    "keywords": [
+        "magento2",
+        "quick-view",
+        "quickview",
+        "catalog",
+        "modal",
+        "conversion"
+    ],
+    "require": {
+        "php": "~8.1.0 || ~8.2.0 || ~8.3.0",
+        "magento/framework": ">=103.0.0",
+        "magento/module-catalog": ">=104.0.0",
+        "magento/module-review": ">=100.4.0"
+    },
+    "autoload": {
+        "files": [
+            "registration.php"
+        ],
+        "psr-4": {
+            "Magemagic\\QuickView\\": ""
+        }
+    }
+}
