@@ -3,7 +3,7 @@
  * Magemagic_QuickView
  *
  * @author    Magemagic
- * @license   MIT
+ * @license   Proprietary
  */
 declare(strict_types=1);
 
